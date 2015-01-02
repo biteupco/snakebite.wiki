@@ -15,10 +15,10 @@ Content-Type: application/json
 | -------- | ------ | ----------- | ----------- | -------- | ----- |
 | /restaurants | GET | Get all restaurants. Possible to filter based on criteria | All Users | 70% | Filters undone |
 | /restaurants | POST | Create a new restaurant. Required fields listed below | Admin & Owners | 100% | - |
-| /restaurants/<id> | GET | Get details of restaurant (of supplied id) | All Users |  0% | - |
-| /restaurants/<id> | PUT | Update details of restaurant (of id), including menus | Admin & Owners | 0% | To add / update / delete menus to this restaurant, use this method |
-| /restaurants/<id> | DELETE | Delete this restaurant (of id) | Admin | 0% | Owners wishing to delete their restaurant should probably send requests to Admin | 
-| /restaurants/<id>/menus | GET | Get all menus of restaurant (of id) | All Users | 0% | - |
+| /restaurants/**&lt;id&gt;** | GET | Get details of restaurant (of supplied id) | All Users |  0% | - |
+| /restaurants/**&lt;id&gt;** | PUT | Update details of restaurant (of id), including menus | Admin & Owners | 0% | To add / update / delete menus to this restaurant, use this method |
+| /restaurants/**&lt;id&gt;** | DELETE | Delete this restaurant (of id) | Admin | 0% | Owners wishing to delete their restaurant should probably send requests to Admin | 
+| /restaurants/**&lt;id&gt;**/menus | GET | Get all menus of restaurant (of id) | All Users | 0% | - |
 
 
 ### GET /restaurants
