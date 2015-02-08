@@ -239,8 +239,7 @@ DELETE / restaurants/27342859401923012401
 
 #### Response:
 
-```
-``` http status code -> 200
+` ` http status code -> 200
 
 ***
 
