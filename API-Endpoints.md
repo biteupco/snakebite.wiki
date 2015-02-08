@@ -23,6 +23,9 @@ Content-Type: application/json
 | /tags | GET | Get all tags sorted in popularity / frequency | 100% | - |
 
 
+***
+
+
 ### GET /restaurants
 
 Get all restaurants. You can set search criteria in the query parameters of the request URL, such as the following:
@@ -102,6 +105,8 @@ GET /restaurants?tags=curry&email=info@diya-dining.jp
 }
 ```
 
+***
+
 ### POST /restaurants
 
 Create a new restaurant with menus (optional, encouraged). If success, returns the saved details.
@@ -166,6 +171,126 @@ POST / restaurants
              "currency": "JPY",
              "images": ["http://example.com/2.jpg", "http://example.com/3.jpg"]
         }
+    ]
+}
+```
+
+***
+
+### GET restaurants/&lt;:id&gt;
+
+Get the details of a particular restaurant of ID `:id`
+
+#### Example
+
+Get the details of restaurant with ID `27342859401923012401`
+
+#### Request:
+
+```
+GET / restaurants/27342859401923012401
+```
+
+#### Response:
+
+```
+{
+    "_id": "27342859401923012401", // with ID returned!
+    "name": "Yoshinoya", 
+    "address": "5-2-1 Tsukiji, Chuo-ku, Tokyo", 
+    "geolocation": {
+        "lat": 35.663968,
+        "lon": 139.770473",  // optional
+    },
+    "email": "steaks@gmail.com", 
+    "tags": "beef, franchise, japanese",  // optional
+    "menus": [
+        {
+             "name": "Gyudon", 
+             "price": 300.00,
+             "currency": "JPY", // defaults to JPY nonetheless
+             "images": ["http://example.com/1.jpg"]
+        },
+        {
+             "name": "Curry Rice Set", 
+             "price": 500.00,
+             "currency": "JPY",
+             "images": ["http://example.com/2.jpg", "http://example.com/3.jpg"]
+        }
+    ]
+}
+```
+
+***
+
+### DELETE restaurant restaurants/&lt;:id&gt;
+
+Delete the restaurant of ID `:id`
+
+#### Example
+
+Deleting the Yoshinoya restaurant above
+
+#### Request:
+
+```
+DELETE / restaurants/27342859401923012401
+```
+
+#### Response:
+
+```
+``` http status code -> 200
+
+***
+
+### GET / tags
+
+Get tags used in Snakebite, ordered by most frequently used
+Available query params:
+
+| query params | description | notes |
+| --- | --- | --- |
+| `start` | pagination offset | defaults to `0`, if `start=1`, results return from 2nd restaurant |
+| `limit` | query size limit | defaults to `20`; returns a maximum of 20 items by default |
+
+
+#### Example
+
+Get the 6th - 10th most frequently used tags (5 tags in total)
+
+#### Request:
+
+```
+GET / tags?start=5&limit=5
+```
+
+#### Response:
+
+```
+{
+    "count": 5,
+    "items": [
+        [
+            "bar",
+            0.09090909090909091
+        ],
+        [
+            "roppongi",
+            0.09090909090909091
+        ],
+        [
+            "japanese food",
+            0.09090909090909091
+        ],
+        [
+            "lunch buffet",
+            0.09090909090909091
+        ],
+        [
+            "grill",
+            0.09090909090909091
+        ]
     ]
 }
 ```
