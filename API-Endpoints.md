@@ -20,7 +20,7 @@ Content-Type: application/json
 | /restaurants/**&lt;id&gt;** | GET | Get details of restaurant (of supplied id) | All Users |  100% | - |
 | /restaurants/**&lt;id&gt;** | PATCH | Update **particular** details of restaurant (of id) | Admin & Owners | 0% | we are not using UPDATE. see [this article for explanation](http://williamdurand.fr/2014/02/14/please-do-not-patch-like-an-idiot/) |
 | /restaurants/**&lt;id&gt;** | DELETE | Delete this restaurant (of id) | Admin | 100% | - | 
-| /tags | GET | Get all tags sorted in popularity / frequency | 100% | - |
+| /tags | GET | Get all tags sorted in popularity / frequency | All | 100% | - |
 
 
 ***
