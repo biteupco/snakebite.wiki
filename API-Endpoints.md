@@ -38,15 +38,17 @@ Get all restaurants. You can set search criteria in the query parameters of the 
 | `start` | pagination offset | defaults to `0`, if `start=1`, results return from 2nd restaurant |
 | `limit` | query size limit | defaults to `20`; returns a maximum of 20 items by default |
 
-Example: retrieving all restaurants of email <info@diya-dining.jp> and has been tagged `curry`
+#### Example
 
-Request:
+retrieving all restaurants of email <info@diya-dining.jp> and has been tagged `curry`
+
+#### Request:
 
 ```
 GET /restaurants?tags=curry&email=info@diya-dining.jp
 ```
 
-Response:
+#### Response:
 
 ```
 {
@@ -104,9 +106,11 @@ Response:
 
 Create a new restaurant with menus (optional, encouraged). If success, returns the saved details.
 
-Example: creating a new Yoshinoya Restaurant with 2 menus
+#### Example
 
-Request:
+creating a new Yoshinoya Restaurant with 2 menus
+
+#### Request:
 
 ``` 
 POST / restaurants
@@ -136,7 +140,7 @@ POST / restaurants
 }
 ```
 
-Response:
+#### Response:
 
 ```
 {
